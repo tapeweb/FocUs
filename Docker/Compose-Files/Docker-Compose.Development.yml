@@ -29,13 +29,13 @@ services:
 
   focus_server:
     build:
-      context: ../../Application/Server
-      dockerfile: ../../Docker/Dockerfiles/Dockerfile.Server.${DOCKER_MODE}
+      context: ../../application/server
+      dockerfile: ../../docker/dockerfiles/Dockerfile.server.${DOCKER_MODE}
     container_name: ${SERVICE_SERVER_NAME}
 
     volumes:
-      - ../../Application/Server:/usr/src/Application/Server
-      - /usr/src/Application/Server/node_modules
+      - ../../application/server:/usr/src/application/server
+      - /usr/src/application/server/node_modules
 
     environment:
       SERVICE_SERVER_NAME: ${SERVICE_SERVER_NAME}
@@ -50,6 +50,28 @@ services:
     depends_on:
       focus_postgres:
         condition: service_healthy
+
+    networks:
+      - focus_network
+
+  focus_client:
+    build:
+      context: ../../application/client
+      dockerfile: ../../docker/dockerfiles/Dockerfile.client.${DOCKER_MODE}
+    container_name: ${VITE_SERVICE_CLIENT_NAME}
+
+    volumes:
+      - ../../application/client:/usr/src/application/client
+      - /usr/src/application/client/node_modules
+
+    environment:
+      VITE_SERVICE_CLIENT_NAME: ${VITE_SERVICE_CLIENT_NAME}
+      VITE_SERVICE_CLIENT_PORT: ${VITE_SERVICE_CLIENT_PORT}
+      VITE_SERVICE_CLIENT_URL: ${VITE_SERVICE_CLIENT_URL}
+      VITE_SERVICE_CLIENT_API_URL: ${VITE_SERVICE_CLIENT_API_URL}
+
+    ports:
+      - "${VITE_SERVICE_CLIENT_PORT}:5173"
 
     networks:
       - focus_network

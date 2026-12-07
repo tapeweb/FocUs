@@ -5,21 +5,21 @@ import {
   timestamp,
   varchar,
 } from "drizzle-orm/pg-core";
-import { UsersTable } from "@/Database/Schema/UserRelation/Users";
+import { usersTable } from "@/database/schema/userRelation/users";
 
-export const ActiveTaskTable = pgTable("ActiveTask", {
-  Id: integer().primaryKey().generatedAlwaysAsIdentity(),
+export const activeTaskTable = pgTable("activeTask", {
+  id: integer().primaryKey().generatedAlwaysAsIdentity(),
 
-  UserId: integer()
+  userId: integer()
     .notNull()
-    .references(() => UsersTable.Id, {
+    .references(() => usersTable.id, {
       onDelete: "cascade",
     }),
 
-  Title: varchar({ length: 64 }).notNull(),
-  Description: text().notNull(),
+  title: varchar({ length: 64 }).notNull(),
+  description: text().notNull(),
 
-  CreatedAt: timestamp("CreatedAt", {
+  createdAt: timestamp("createdAt", {
     mode: "string",
   })
     .notNull()

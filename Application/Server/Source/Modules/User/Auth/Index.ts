@@ -1,29 +1,29 @@
 import Elysia from "elysia";
-import { AuthModel } from "./Model";
-import { AuthService } from "./Service";
+import { AuthModel } from "./model";
+import { Auth } from "./service";
 
-export const Auth = new Elysia({ prefix: "/Auth" })
+export const auth = new Elysia({ prefix: "/auth" })
   .post(
-    "/SignUp",
+    "/signUp",
     async ({ body, status }) => {
-      const Response = await AuthService.SignUp(body);
+      const response = await Auth.signUp(body);
 
-      if (!Response) return status(403, "Forbidden");
-      return Response;
+      if (!response) return status(403, "Forbidden");
+      return response;
     },
     {
-      body: AuthModel["SignUpBody"],
+      body: AuthModel["signUpBody"],
     },
   )
   .post(
-    "/SignIn",
+    "/signIn",
     async ({ body, status }) => {
-      const Response = await AuthService.SignIn(body);
+      const response = await Auth.signIn(body);
 
-      if (!Response) return status(403, "Forbidden");
-      return Response;
+      if (!response) return status(403, "Forbidden");
+      return response;
     },
     {
-      body: AuthModel["SignInBody"],
+      body: AuthModel["signInBody"],
     },
   );

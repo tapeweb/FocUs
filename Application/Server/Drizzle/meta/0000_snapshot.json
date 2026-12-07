@@ -1,85 +1,21 @@
 {
-  "id": "4e3e338d-b0a3-4d5c-93b1-18dd92bc2963",
+  "id": "4203115a-f930-42a2-8847-70369452197a",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "version": "7",
   "dialect": "postgresql",
   "tables": {
-    "public.DeletedTask": {
-      "name": "DeletedTask",
+    "public.roles": {
+      "name": "roles",
       "schema": "",
       "columns": {
-        "Id": {
-          "name": "Id",
-          "type": "integer",
-          "primaryKey": true,
-          "notNull": true
-        },
-        "UserId": {
-          "name": "UserId",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "Title": {
-          "name": "Title",
-          "type": "varchar(64)",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "Description": {
-          "name": "Description",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "ArchivedAt": {
-          "name": "ArchivedAt",
-          "type": "timestamp",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "DeletedAt": {
-          "name": "DeletedAt",
-          "type": "timestamp",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "now()"
-        }
-      },
-      "indexes": {},
-      "foreignKeys": {
-        "DeletedTask_UserId_Users_Id_fk": {
-          "name": "DeletedTask_UserId_Users_Id_fk",
-          "tableFrom": "DeletedTask",
-          "tableTo": "Users",
-          "columnsFrom": [
-            "UserId"
-          ],
-          "columnsTo": [
-            "Id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        }
-      },
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {},
-      "isRLSEnabled": false
-    },
-    "public.SessionTokens": {
-      "name": "SessionTokens",
-      "schema": "",
-      "columns": {
-        "Id": {
-          "name": "Id",
+        "id": {
+          "name": "id",
           "type": "integer",
           "primaryKey": true,
           "notNull": true,
           "identity": {
             "type": "always",
-            "name": "SessionTokens_Id_seq",
+            "name": "roles_id_seq",
             "schema": "public",
             "increment": "1",
             "startWith": "1",
@@ -89,157 +25,9 @@
             "cycle": false
           }
         },
-        "UserId": {
-          "name": "UserId",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "Token": {
-          "name": "Token",
-          "type": "varchar(255)",
-          "primaryKey": false,
-          "notNull": true
-        }
-      },
-      "indexes": {},
-      "foreignKeys": {
-        "SessionTokens_UserId_Users_Id_fk": {
-          "name": "SessionTokens_UserId_Users_Id_fk",
-          "tableFrom": "SessionTokens",
-          "tableTo": "Users",
-          "columnsFrom": [
-            "UserId"
-          ],
-          "columnsTo": [
-            "Id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        }
-      },
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {
-        "SessionTokens_UserId_unique": {
-          "name": "SessionTokens_UserId_unique",
-          "nullsNotDistinct": false,
-          "columns": [
-            "UserId"
-          ]
-        },
-        "SessionTokens_Token_unique": {
-          "name": "SessionTokens_Token_unique",
-          "nullsNotDistinct": false,
-          "columns": [
-            "Token"
-          ]
-        }
-      },
-      "policies": {},
-      "checkConstraints": {},
-      "isRLSEnabled": false
-    },
-    "public.UsersRole": {
-      "name": "UsersRole",
-      "schema": "",
-      "columns": {
-        "Id": {
-          "name": "Id",
-          "type": "integer",
-          "primaryKey": true,
-          "notNull": true,
-          "identity": {
-            "type": "always",
-            "name": "UsersRole_Id_seq",
-            "schema": "public",
-            "increment": "1",
-            "startWith": "1",
-            "minValue": "1",
-            "maxValue": "2147483647",
-            "cache": "1",
-            "cycle": false
-          }
-        },
-        "UserId": {
-          "name": "UserId",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "RoleId": {
-          "name": "RoleId",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true
-        }
-      },
-      "indexes": {},
-      "foreignKeys": {
-        "UsersRole_UserId_Users_Id_fk": {
-          "name": "UsersRole_UserId_Users_Id_fk",
-          "tableFrom": "UsersRole",
-          "tableTo": "Users",
-          "columnsFrom": [
-            "UserId"
-          ],
-          "columnsTo": [
-            "Id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        },
-        "UsersRole_RoleId_Roles_Id_fk": {
-          "name": "UsersRole_RoleId_Roles_Id_fk",
-          "tableFrom": "UsersRole",
-          "tableTo": "Roles",
-          "columnsFrom": [
-            "RoleId"
-          ],
-          "columnsTo": [
-            "Id"
-          ],
-          "onDelete": "no action",
-          "onUpdate": "no action"
-        }
-      },
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {
-        "UsersRole_UserId_unique": {
-          "name": "UsersRole_UserId_unique",
-          "nullsNotDistinct": false,
-          "columns": [
-            "UserId"
-          ]
-        }
-      },
-      "policies": {},
-      "checkConstraints": {},
-      "isRLSEnabled": false
-    },
-    "public.Roles": {
-      "name": "Roles",
-      "schema": "",
-      "columns": {
-        "Id": {
-          "name": "Id",
-          "type": "integer",
-          "primaryKey": true,
-          "notNull": true,
-          "identity": {
-            "type": "always",
-            "name": "Roles_Id_seq",
-            "schema": "public",
-            "increment": "1",
-            "startWith": "1",
-            "minValue": "1",
-            "maxValue": "2147483647",
-            "cache": "1",
-            "cycle": false
-          }
-        },
-        "RoleName": {
-          "name": "RoleName",
-          "type": "RolesEnum",
+        "roleName": {
+          "name": "roleName",
+          "type": "rolesEnum",
           "typeSchema": "public",
           "primaryKey": false,
           "notNull": true
@@ -249,11 +37,11 @@
       "foreignKeys": {},
       "compositePrimaryKeys": {},
       "uniqueConstraints": {
-        "Roles_RoleName_unique": {
-          "name": "Roles_RoleName_unique",
+        "roles_roleName_unique": {
+          "name": "roles_roleName_unique",
           "nullsNotDistinct": false,
           "columns": [
-            "RoleName"
+            "roleName"
           ]
         }
       },
@@ -261,140 +49,18 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.ArchivedTask": {
-      "name": "ArchivedTask",
+    "public.activeTask": {
+      "name": "activeTask",
       "schema": "",
       "columns": {
-        "Id": {
-          "name": "Id",
-          "type": "integer",
-          "primaryKey": true,
-          "notNull": true
-        },
-        "UserId": {
-          "name": "UserId",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "Title": {
-          "name": "Title",
-          "type": "varchar(64)",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "Description": {
-          "name": "Description",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "CreatedAt": {
-          "name": "CreatedAt",
-          "type": "timestamp",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "ArchivedAt": {
-          "name": "ArchivedAt",
-          "type": "timestamp",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "now()"
-        }
-      },
-      "indexes": {},
-      "foreignKeys": {
-        "ArchivedTask_UserId_Users_Id_fk": {
-          "name": "ArchivedTask_UserId_Users_Id_fk",
-          "tableFrom": "ArchivedTask",
-          "tableTo": "Users",
-          "columnsFrom": [
-            "UserId"
-          ],
-          "columnsTo": [
-            "Id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        }
-      },
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {},
-      "isRLSEnabled": false
-    },
-    "public.ActiveTask": {
-      "name": "ActiveTask",
-      "schema": "",
-      "columns": {
-        "Id": {
-          "name": "Id",
-          "type": "integer",
-          "primaryKey": true,
-          "notNull": true
-        },
-        "UserId": {
-          "name": "UserId",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "Title": {
-          "name": "Title",
-          "type": "varchar(64)",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "Description": {
-          "name": "Description",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "CreatedAt": {
-          "name": "CreatedAt",
-          "type": "timestamp",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "now()"
-        }
-      },
-      "indexes": {},
-      "foreignKeys": {
-        "ActiveTask_UserId_Users_Id_fk": {
-          "name": "ActiveTask_UserId_Users_Id_fk",
-          "tableFrom": "ActiveTask",
-          "tableTo": "Users",
-          "columnsFrom": [
-            "UserId"
-          ],
-          "columnsTo": [
-            "Id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        }
-      },
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {},
-      "isRLSEnabled": false
-    },
-    "public.Users": {
-      "name": "Users",
-      "schema": "",
-      "columns": {
-        "Id": {
-          "name": "Id",
+        "id": {
+          "name": "id",
           "type": "integer",
           "primaryKey": true,
           "notNull": true,
           "identity": {
             "type": "always",
-            "name": "Users_Id_seq",
+            "name": "activeTask_id_seq",
             "schema": "public",
             "increment": "1",
             "startWith": "1",
@@ -404,20 +70,310 @@
             "cycle": false
           }
         },
-        "Username": {
-          "name": "Username",
+        "userId": {
+          "name": "userId",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "title": {
+          "name": "title",
           "type": "varchar(64)",
           "primaryKey": false,
           "notNull": true
         },
-        "Email": {
-          "name": "Email",
+        "description": {
+          "name": "description",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "createdAt": {
+          "name": "createdAt",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "activeTask_userId_users_id_fk": {
+          "name": "activeTask_userId_users_id_fk",
+          "tableFrom": "activeTask",
+          "tableTo": "users",
+          "columnsFrom": [
+            "userId"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.archiveTask": {
+      "name": "archiveTask",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "identity": {
+            "type": "always",
+            "name": "archiveTask_id_seq",
+            "schema": "public",
+            "increment": "1",
+            "startWith": "1",
+            "minValue": "1",
+            "maxValue": "2147483647",
+            "cache": "1",
+            "cycle": false
+          }
+        },
+        "userId": {
+          "name": "userId",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "title": {
+          "name": "title",
+          "type": "varchar(64)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "description": {
+          "name": "description",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "createdAt": {
+          "name": "createdAt",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "archivedAt": {
+          "name": "archivedAt",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "archiveTask_userId_users_id_fk": {
+          "name": "archiveTask_userId_users_id_fk",
+          "tableFrom": "archiveTask",
+          "tableTo": "users",
+          "columnsFrom": [
+            "userId"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.deletedTask": {
+      "name": "deletedTask",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "identity": {
+            "type": "always",
+            "name": "deletedTask_id_seq",
+            "schema": "public",
+            "increment": "1",
+            "startWith": "1",
+            "minValue": "1",
+            "maxValue": "2147483647",
+            "cache": "1",
+            "cycle": false
+          }
+        },
+        "userId": {
+          "name": "userId",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "title": {
+          "name": "title",
+          "type": "varchar(64)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "description": {
+          "name": "description",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "archivedAt": {
+          "name": "archivedAt",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "deletedAt": {
+          "name": "deletedAt",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "deletedTask_userId_users_id_fk": {
+          "name": "deletedTask_userId_users_id_fk",
+          "tableFrom": "deletedTask",
+          "tableTo": "users",
+          "columnsFrom": [
+            "userId"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.sessionToken": {
+      "name": "sessionToken",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "identity": {
+            "type": "always",
+            "name": "sessionToken_id_seq",
+            "schema": "public",
+            "increment": "1",
+            "startWith": "1",
+            "minValue": "1",
+            "maxValue": "2147483647",
+            "cache": "1",
+            "cycle": false
+          }
+        },
+        "userId": {
+          "name": "userId",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "token": {
+          "name": "token",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "sessionToken_userId_users_id_fk": {
+          "name": "sessionToken_userId_users_id_fk",
+          "tableFrom": "sessionToken",
+          "tableTo": "users",
+          "columnsFrom": [
+            "userId"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "sessionToken_userId_unique": {
+          "name": "sessionToken_userId_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "userId"
+          ]
+        },
+        "sessionToken_token_unique": {
+          "name": "sessionToken_token_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "token"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.users": {
+      "name": "users",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "identity": {
+            "type": "always",
+            "name": "users_id_seq",
+            "schema": "public",
+            "increment": "1",
+            "startWith": "1",
+            "minValue": "1",
+            "maxValue": "2147483647",
+            "cache": "1",
+            "cycle": false
+          }
+        },
+        "username": {
+          "name": "username",
+          "type": "varchar(64)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "email": {
+          "name": "email",
           "type": "varchar(255)",
           "primaryKey": false,
           "notNull": true
         },
-        "HashedPassword": {
-          "name": "HashedPassword",
+        "hashedPassword": {
+          "name": "hashedPassword",
           "type": "varchar(255)",
           "primaryKey": false,
           "notNull": true
@@ -434,18 +390,95 @@
       "foreignKeys": {},
       "compositePrimaryKeys": {},
       "uniqueConstraints": {
-        "Users_Username_unique": {
-          "name": "Users_Username_unique",
+        "users_username_unique": {
+          "name": "users_username_unique",
           "nullsNotDistinct": false,
           "columns": [
-            "Username"
+            "username"
           ]
         },
-        "Users_Email_unique": {
-          "name": "Users_Email_unique",
+        "users_email_unique": {
+          "name": "users_email_unique",
           "nullsNotDistinct": false,
           "columns": [
-            "Email"
+            "email"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.usersRole": {
+      "name": "usersRole",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "identity": {
+            "type": "always",
+            "name": "usersRole_id_seq",
+            "schema": "public",
+            "increment": "1",
+            "startWith": "1",
+            "minValue": "1",
+            "maxValue": "2147483647",
+            "cache": "1",
+            "cycle": false
+          }
+        },
+        "userId": {
+          "name": "userId",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "roleId": {
+          "name": "roleId",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "usersRole_userId_users_id_fk": {
+          "name": "usersRole_userId_users_id_fk",
+          "tableFrom": "usersRole",
+          "tableTo": "users",
+          "columnsFrom": [
+            "userId"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "usersRole_roleId_roles_id_fk": {
+          "name": "usersRole_roleId_roles_id_fk",
+          "tableFrom": "usersRole",
+          "tableTo": "roles",
+          "columnsFrom": [
+            "roleId"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "usersRole_userId_unique": {
+          "name": "usersRole_userId_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "userId"
           ]
         }
       },
@@ -455,8 +488,8 @@
     }
   },
   "enums": {
-    "public.RolesEnum": {
-      "name": "RolesEnum",
+    "public.rolesEnum": {
+      "name": "rolesEnum",
       "schema": "public",
       "values": [
         "user",

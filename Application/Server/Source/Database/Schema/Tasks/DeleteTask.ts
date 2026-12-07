@@ -5,25 +5,25 @@ import {
   timestamp,
   varchar,
 } from "drizzle-orm/pg-core";
-import { UsersTable } from "@/Database/Schema/UserRelation/Users";
+import { usersTable } from "@/database/schema/userRelation/users";
 
-export const DeleteTaskTable = pgTable("DeletedTask", {
-  Id: integer().primaryKey().generatedAlwaysAsIdentity(),
+export const deleteTaskTable = pgTable("deletedTask", {
+  id: integer().primaryKey().generatedAlwaysAsIdentity(),
 
-  UserId: integer()
+  userId: integer()
     .notNull()
-    .references(() => UsersTable.Id, {
+    .references(() => usersTable.id, {
       onDelete: "cascade",
     }),
 
-  Title: varchar({ length: 64 }).notNull(),
-  Description: text().notNull(),
+  title: varchar({ length: 64 }).notNull(),
+  description: text().notNull(),
 
-  ArchivedAt: timestamp("ArchivedAt", {
+  archivedAt: timestamp("archivedAt", {
     mode: "string",
   }).notNull(),
 
-  DeletedAt: timestamp("DeletedAt", {
+  deletedAt: timestamp("deletedAt", {
     mode: "string",
   })
     .notNull()

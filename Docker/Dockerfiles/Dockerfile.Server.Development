@@ -1,6 +1,6 @@
 FROM oven/bun:1-slim
 
-WORKDIR /usr/src/Application/Server
+WORKDIR /usr/src/application/server
 
 COPY package*.json bun.lock ./
 RUN ["sh", "-c", "bun install"]

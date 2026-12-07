@@ -1,16 +1,16 @@
 import { integer, pgTable } from "drizzle-orm/pg-core";
-import { UsersTable } from "./Users";
-import { RolesTable } from "@/Database/Schema/Database Table/Roles";
+import { usersTable } from "./users";
+import { rolesTable } from "@/database/schema/databaseTable/roles";
 
-export const UsersRoleTable = pgTable("UsersRole", {
-  Id: integer().primaryKey().generatedAlwaysAsIdentity(),
-  UserId: integer()
+export const usersRoleTable = pgTable("usersRole", {
+  id: integer().primaryKey().generatedAlwaysAsIdentity(),
+  userId: integer()
     .notNull()
-    .references(() => UsersTable.Id, {
+    .references(() => usersTable.id, {
       onDelete: "cascade",
     })
     .unique(),
-  RoleId: integer()
+  roleId: integer()
     .notNull()
-    .references(() => RolesTable.Id),
+    .references(() => rolesTable.id),
 });

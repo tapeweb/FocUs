@@ -28,9 +28,9 @@
     "noPropertyAccessFromIndexSignature": false,
 
     "paths": {
-      "@/*": ["./Source/*"]
+      "@/*": ["./source/*"]
     }
   },
-  "include": ["Source/**/*.ts"],
+  "include": ["./source/**/*.ts"],
   "exclude": ["node_modules", "Drizzle"]
 }

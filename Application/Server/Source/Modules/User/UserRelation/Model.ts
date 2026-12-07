@@ -1,55 +1,55 @@
 import { t, type UnwrapSchema } from "elysia";
 
-export const UserResponseBody = t.Object({
-  Username: t.String(),
-  Email: t.String(),
-  CreatedAt: t.String(),
+export const userResponseBody = t.Object({
+  username: t.String(),
+  email: t.String(),
+  createdAt: t.String(),
 });
 
-export const UpdateQuery = t.Object({
-  Id: t.Number(),
+export const updateQuery = t.Object({
+  id: t.Number(),
 });
 
-export const UpdateBody = t.Object({
-  Data: t.Partial(
+export const updateBody = t.Object({
+  data: t.Partial(
     t.Object({
-      Username: t.String(),
-      Email: t.String(),
+      username: t.String(),
+      email: t.String(),
     }),
   ),
 });
 
-export const UpdateSchema = t.Object({
-  Query: UpdateQuery,
-  Body: UpdateBody,
+export const updateSchema = t.Object({
+  query: updateQuery,
+  body: updateBody,
 });
 
-export const BearerAuth = t.Object({
+export const bearerAuth = t.Object({
   authorization: t.String(),
 });
 
 export const UserRelationModel = {
-  SelectById: t.Object({
-    Id: t.Number(),
+  selectById: t.Object({
+    id: t.Number(),
   }),
 
-  SelectByUsername: t.Object({
-    Username: t.String(),
+  selectByUsername: t.Object({
+    username: t.String(),
   }),
 
-  SelectByEmail: t.Object({
-    Email: t.String(),
+  selectByEmail: t.Object({
+    email: t.String(),
   }),
 
-  Update: UpdateSchema,
+  update: updateSchema,
 
-  Delete: t.Object({
-    Id: t.Number(),
+  delete: t.Object({
+    id: t.Number(),
   }),
 
-  UserResponse: UserResponseBody,
+  userResponse: userResponseBody,
 
-  BearerAuth,
+  bearerAuth,
 };
 
 export type UserRelationModel = {

@@ -1,77 +1,91 @@
 import Elysia, { status } from "elysia";
-import { UpdateBody, UpdateQuery, UserRelationModel } from "./Model";
-import { ExtractToken } from "@/Utils/ExtractToken";
-import { UserRelationService } from "./Service";
+import { updateBody, updateQuery, UserRelationModel } from "./model";
+import { extractToken } from "@/utils/extractToken";
+import { UserRelationService } from "./service";
 
-export const UserRelation = new Elysia({ prefix: "/UserRelation" })
+export const UserRelation = new Elysia({ prefix: "/userRelation" })
   .get(
-    "/SelectById",
-    async ({ headers, query, status }) => {
-      const Token = await ExtractToken(headers.authorization);
-      const Response = await UserRelationService.SelectById(Token, {
-        Id: query.Id,
-      });
+    "/select",
+    async ({ headers, status }) => {
+      const token = extractToken(headers.authorization);
+      const response = await UserRelationService.select(token);
 
-      if (!Response) return status(403, "Forbidden");
-
-      return Response;
+      if (!response) return status(403, "Forbidden");
+      return response;
     },
     {
-      headers: UserRelationModel["BearerAuth"],
-      query: UserRelationModel["SelectById"],
-      status: UserRelationModel["UserResponse"],
+      headers: UserRelationModel["bearerAuth"],
+      status: UserRelationModel["userResponse"],
     },
   )
   .get(
-    "/SelectByUsername",
+    "/selectById",
     async ({ headers, query, status }) => {
-      const Token = await ExtractToken(headers.authorization);
-      const Response = await UserRelationService.SelectByUsername(Token, {
-        Username: query.Username,
+      const token = extractToken(headers.authorization);
+      const response = await UserRelationService.selectById(token, {
+        id: query.id,
       });
 
-      if (!Response) return status(403, "Forbidden");
+      if (!response) return status(403, "Forbidden");
 
-      return Response;
+      return response;
     },
     {
-      headers: UserRelationModel["BearerAuth"],
-      query: UserRelationModel["SelectByUsername"],
-      status: UserRelationModel["UserResponse"],
+      headers: UserRelationModel["bearerAuth"],
+      query: UserRelationModel["selectById"],
+      status: UserRelationModel["userResponse"],
+    },
+  )
+  .get(
+    "/selectByUsername",
+    async ({ headers, query, status }) => {
+      const token = extractToken(headers.authorization);
+      const response = await UserRelationService.selectByUsername(token, {
+        username: query.username,
+      });
+
+      if (!response) return status(403, "Forbidden");
+
+      return response;
+    },
+    {
+      headers: UserRelationModel["bearerAuth"],
+      query: UserRelationModel["selectByUsername"],
+      status: UserRelationModel["userResponse"],
     },
   )
   .patch(
-    "/Update",
+    "/update",
     async ({ headers, query, body }) => {
-      const Token = await ExtractToken(headers.authorization);
-      await UserRelationService.Update(Token, {
-        Query: {
-          Id: query.Id,
+      const token = extractToken(headers.authorization);
+      await UserRelationService.update(token, {
+        query: {
+          id: query.id,
         },
-        Body: {
-          Data: {
-            Username: body.Data.Username,
-            Email: body.Data.Email,
+        body: {
+          data: {
+            username: body.data.username,
+            email: body.data.email,
           },
         },
       });
     },
     {
-      headers: UserRelationModel["BearerAuth"],
-      query: UpdateQuery,
-      body: UpdateBody,
+      headers: UserRelationModel["bearerAuth"],
+      query: updateQuery,
+      body: updateBody,
     },
   )
   .delete(
-    "/Delete",
+    "/delete",
     async ({ headers, query }) => {
-      const Token = await ExtractToken(headers.authorization);
-      await UserRelationService.Delete(Token, {
-        Id: query.Id,
+      const token = extractToken(headers.authorization);
+      await UserRelationService.delete(token, {
+        id: query.id,
       });
     },
     {
-      headers: UserRelationModel["BearerAuth"],
-      query: UserRelationModel["Delete"],
+      headers: UserRelationModel["bearerAuth"],
+      query: UserRelationModel["delete"],
     },
   );

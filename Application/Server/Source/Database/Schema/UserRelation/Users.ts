@@ -1,9 +1,9 @@
 import { integer, pgTable, timestamp, varchar } from "drizzle-orm/pg-core";
 
-export const UsersTable = pgTable("Users", {
-  Id: integer().primaryKey().generatedAlwaysAsIdentity(),
-  Username: varchar({ length: 64 }).notNull().unique(),
-  Email: varchar({ length: 255 }).notNull().unique(),
-  HashedPassword: varchar({ length: 255 }).notNull(),
-  CreatedAt: timestamp("CreatedAt", { mode: "string" }).defaultNow(),
+export const usersTable = pgTable("users", {
+  id: integer().primaryKey().generatedAlwaysAsIdentity(),
+  username: varchar({ length: 64 }).notNull().unique(),
+  email: varchar({ length: 255 }).notNull().unique(),
+  hashedPassword: varchar({ length: 255 }).notNull(),
+  createdAt: timestamp("CreatedAt", { mode: "string" }).defaultNow(),
 });

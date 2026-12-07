@@ -1,19 +1,19 @@
 import { t, type UnwrapSchema } from "elysia";
 
 export const AuthModel = {
-  SignUpBody: t.Object({
-    Username: t.String({ minLength: 6, maxLength: 64 }),
-    Email: t.String({ minLength: 3, maxLength: 255 }),
-    Password: t.String({ minLength: 8, maxLength: 64 }),
+  signUpBody: t.Object({
+    username: t.String({ minLength: 6, maxLength: 64 }),
+    email: t.String({ minLength: 3, maxLength: 255 }),
+    password: t.String({ minLength: 8, maxLength: 64 }),
   }),
 
-  SignInBody: t.Object({
-    Username: t.String(),
-    Password: t.String(),
+  signInBody: t.Object({
+    username: t.String(),
+    password: t.String(),
   }),
 
-  SignResponse: t.Object({
-    Token: t.String(),
+  signResponse: t.Object({
+    token: t.String(),
   }),
 };
 

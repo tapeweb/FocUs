@@ -1,12 +1,13 @@
-import { Database } from "../../Config/Database";
-import { RolesTable, RolesEnum } from "@/Database/Schema/Database Table/Roles";
+import { database } from "@/config/database";
+import { rolesTable, rolesEnum } from "@/database/schema/databaseTable/roles";
 
 export const seedRoles = async () => {
-  const values = RolesEnum.enumValues.map((RoleName) => ({ RoleName }));
+  const values = rolesEnum.enumValues.map((roleName) => ({ roleName }));
 
-  await Database.insert(RolesTable)
+  await database
+    .insert(rolesTable)
     .values(values)
-    .onConflictDoNothing({ target: RolesTable.RoleName });
+    .onConflictDoNothing({ target: rolesTable.roleName });
 };
 
 const main = async () => {

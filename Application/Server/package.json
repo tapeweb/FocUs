@@ -1,15 +1,15 @@
 {
   "name": "focus_server",
-  "module": "Source/Application/Main.ts",
+  "module": "source/application/main.ts",
   "type": "module",
   "private": true,
   "packageManager": "bun@1.4.4",
   "scripts": {
-    "dev": "bun run --watch Source/Application/Main.ts",
+    "dev": "bun run --watch source/application/main.ts",
     "database:generate": "bun drizzle-kit generate",
     "database:migrate": "bun drizzle-kit migrate",
-    "database:seed": "bun run Source/Database/Seeds/Roles.ts",
-    "start": "bun run Source/Application/Main.ts",
+    "database:seed": "bun run source/database/seeds/roles.ts",
+    "start": "bun run source/application/main.ts",
     "start:docker": "bun run database:generate && bun run database:migrate && bun run database:seed && bun run dev"
   },
   "devDependencies": {

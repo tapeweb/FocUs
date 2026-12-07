@@ -1,163 +1,196 @@
-import { Database, type DatabaseClient } from "@/Config/Database";
-import type { UserRelationModel } from "./Model";
-import { UsersTable } from "@/Database/Schema/UserRelation/Users";
+import { database, type DatabaseClient } from "@/config/database";
+import type { UserRelationModel } from "./model";
+import { usersTable } from "@/database/schema/userRelation/users";
 import { and, eq } from "drizzle-orm";
-import { SessionTokensTable } from "@/Database/Schema/UserRelation/SessionTokens";
+import { sessionTokenTable } from "@/database/schema/userRelation/sessionToken";
 import { status } from "elysia";
 
 export abstract class UserRelationService {
-  static async SelectById(
-    Token: string,
-    { Id }: UserRelationModel["SelectById"],
-    Client: DatabaseClient = Database,
-  ) {
-    const [ExistingToken] = await Client.select({
-      UserId: SessionTokensTable.UserId,
-    })
-      .from(SessionTokensTable)
-      .where(eq(SessionTokensTable.Token, Token));
+  static async select(token: string, client: DatabaseClient = database) {
+    const [existingToken] = await client
+      .select({ userId: sessionTokenTable.userId })
+      .from(sessionTokenTable)
+      .where(eq(sessionTokenTable.token, token));
 
-    if (!ExistingToken) return status(404, "Not Found");
+    if (!existingToken) return status(401, "Unauthorized");
 
-    const [ExistingUser] = await Client.select()
-      .from(UsersTable)
-      .where(
-        and(eq(UsersTable.Id, ExistingToken.UserId), eq(UsersTable.Id, Id)),
-      );
-
-    if (!ExistingUser) return status(404, "Not Found");
-
-    return ExistingUser;
-  }
-
-  static async SelectByUsername(
-    Token: string,
-    { Username }: UserRelationModel["SelectByUsername"],
-    Client: DatabaseClient = Database,
-  ) {
-    const [ExistingToken] = await Client.select({
-      UserId: SessionTokensTable.UserId,
-    })
-      .from(SessionTokensTable)
-      .where(eq(SessionTokensTable.Token, Token));
-
-    if (!ExistingToken) return status(404, "Not Found");
-
-    const [ExistingUserByUserId] = await Client.select()
-      .from(UsersTable)
-      .where(eq(UsersTable.Id, ExistingToken.UserId));
-
-    if (!ExistingUserByUserId) return status(404, "Not Found");
-
-    const [ExistingUser] = await Client.select({
-      Id: UsersTable.Id,
-      Username: UsersTable.Username,
-      Email: UsersTable.Email,
-      CreatedAt: UsersTable.CreatedAt,
-    })
-      .from(UsersTable)
-      .where(
-        and(
-          eq(UsersTable.Username, Username),
-          eq(UsersTable.Id, ExistingUserByUserId.Id),
-        ),
-      );
-
-    if (!ExistingUser) return status(404, "Not Found");
-
-    return ExistingUser;
-  }
-
-  static async SelectByEmail(
-    Token: string,
-    { Email }: UserRelationModel["SelectByEmail"],
-    Client: DatabaseClient = Database,
-  ) {
-    const [ExistingToken] = await Client.select({
-      UserId: SessionTokensTable.UserId,
-    })
-      .from(SessionTokensTable)
-      .where(eq(SessionTokensTable.Token, Token));
-
-    if (!ExistingToken) return status(404, "Not Found");
-
-    const [ExistingUser] = await Client.select({
-      Id: UsersTable.Id,
-      Username: UsersTable.Username,
-      Email: UsersTable.Email,
-      CreatedAt: UsersTable.CreatedAt,
-    })
-      .from(UsersTable)
-      .where(
-        and(
-          eq(UsersTable.Email, Email),
-          eq(UsersTable.Id, ExistingToken.UserId),
-        ),
-      );
-
-    if (!ExistingUser) return status(404, "Not Found");
-
-    return ExistingUser;
-  }
-
-  static async Update(
-    Token: string,
-    { Query, Body }: UserRelationModel["Update"],
-    Client: DatabaseClient = Database,
-  ) {
-    const [ExistingToken] = await Client.select({
-      UserId: SessionTokensTable.UserId,
-    })
-      .from(SessionTokensTable)
-      .where(eq(SessionTokensTable.Token, Token));
-
-    if (!ExistingToken) return status(404, "Not Found");
-
-    const [ExistingUser] = await Client.select()
-      .from(UsersTable)
-      .where(
-        and(
-          eq(UsersTable.Id, Query.Id),
-          eq(UsersTable.Id, ExistingToken.UserId),
-        ),
-      );
-
-    if (!ExistingUser) return status(404, "Not Found");
-
-    await Client.update(UsersTable)
-      .set({
-        Username: Body.Data.Username,
-        Email: Body.Data.Email,
+    const [existingUser] = await client
+      .select({
+        username: usersTable.username,
+        email: usersTable.email,
       })
-      .where(eq(UsersTable.Id, ExistingUser.Id))
+      .from(usersTable)
+      .where(eq(usersTable.id, existingToken.userId));
+
+    if (!existingUser) return status(404, "Not Found");
+
+    return existingUser;
+  }
+
+  static async selectById(
+    token: string,
+    { id }: UserRelationModel["selectById"],
+    client: DatabaseClient = database,
+  ) {
+    const [existingToken] = await client
+      .select({
+        UserId: sessionTokenTable.userId,
+      })
+      .from(sessionTokenTable)
+      .where(eq(sessionTokenTable.token, token));
+
+    if (!existingToken) return status(404, "Not Found");
+
+    const [existingUser] = await client
+      .select()
+      .from(usersTable)
+      .where(
+        and(eq(usersTable.id, existingToken.UserId), eq(usersTable.id, id)),
+      );
+
+    if (!existingUser) return status(404, "Not Found");
+
+    return existingUser;
+  }
+
+  static async selectByUsername(
+    token: string,
+    { username }: UserRelationModel["selectByUsername"],
+    client: DatabaseClient = database,
+  ) {
+    const [existingToken] = await client
+      .select({
+        userId: sessionTokenTable.userId,
+      })
+      .from(sessionTokenTable)
+      .where(eq(sessionTokenTable.token, token));
+
+    if (!existingToken) return status(404, "Not Found");
+
+    const [existingUserByUserId] = await client
+      .select()
+      .from(usersTable)
+      .where(eq(usersTable.id, existingToken.userId));
+
+    if (!existingUserByUserId) return status(404, "Not Found");
+
+    const [existingUser] = await client
+      .select({
+        id: usersTable.id,
+        username: usersTable.username,
+        email: usersTable.email,
+        createdAt: usersTable.createdAt,
+      })
+      .from(usersTable)
+      .where(
+        and(
+          eq(usersTable.username, username),
+          eq(usersTable.id, existingUserByUserId.id),
+        ),
+      );
+
+    if (!existingUser) return status(404, "Not Found");
+
+    return existingUser;
+  }
+
+  static async selectByEmail(
+    token: string,
+    { email }: UserRelationModel["selectByEmail"],
+    client: DatabaseClient = database,
+  ) {
+    const [existingToken] = await client
+      .select({
+        userId: sessionTokenTable.userId,
+      })
+      .from(sessionTokenTable)
+      .where(eq(sessionTokenTable.token, token));
+
+    if (!existingToken) return status(404, "Not Found");
+
+    const [existingUser] = await client
+      .select({
+        id: usersTable.id,
+        username: usersTable.username,
+        email: usersTable.email,
+        createdAt: usersTable.createdAt,
+      })
+      .from(usersTable)
+      .where(
+        and(
+          eq(usersTable.email, email),
+          eq(usersTable.id, existingToken.userId),
+        ),
+      );
+
+    if (!existingUser) return status(404, "Not Found");
+
+    return existingUser;
+  }
+
+  static async update(
+    token: string,
+    { query, body }: UserRelationModel["update"],
+    client: DatabaseClient = database,
+  ) {
+    const [existingToken] = await client
+      .select({
+        userId: sessionTokenTable.userId,
+      })
+      .from(sessionTokenTable)
+      .where(eq(sessionTokenTable.token, token));
+
+    if (!existingToken) return status(404, "Not Found");
+
+    const [existingUser] = await client
+      .select()
+      .from(usersTable)
+      .where(
+        and(
+          eq(usersTable.id, query.id),
+          eq(usersTable.id, existingToken.userId),
+        ),
+      );
+
+    if (!existingUser) return status(404, "Not Found");
+
+    await client
+      .update(usersTable)
+      .set({
+        username: body.data.username,
+        email: body.data.email,
+      })
+      .where(eq(usersTable.id, existingUser.id))
       .returning();
   }
 
-  static async Delete(
-    Token: string,
-    { Id }: UserRelationModel["Delete"],
-    Client: DatabaseClient = Database,
+  static async delete(
+    token: string,
+    { id }: UserRelationModel["delete"],
+    client: DatabaseClient = database,
   ) {
-    await Client.transaction(async (Transaction) => {
-      const [ExistingToken] = await Transaction.select({
-        UserId: SessionTokensTable.UserId,
-      })
-        .from(SessionTokensTable)
-        .where(eq(SessionTokensTable.Token, Token));
+    await client.transaction(async (transaction) => {
+      const [ExistingToken] = await transaction
+        .select({
+          UserId: sessionTokenTable.userId,
+        })
+        .from(sessionTokenTable)
+        .where(eq(sessionTokenTable.token, token));
 
-      if (!ExistingToken) return Transaction.rollback();
+      if (!ExistingToken) return transaction.rollback();
 
-      const [ExistingUser] = await Transaction.select()
-        .from(UsersTable)
+      const [ExistingUser] = await transaction
+        .select()
+        .from(usersTable)
         .where(
-          and(eq(UsersTable.Id, ExistingToken.UserId), eq(UsersTable.Id, Id)),
+          and(eq(usersTable.id, ExistingToken.UserId), eq(usersTable.id, id)),
         );
 
-      if (!ExistingUser) return Transaction.rollback();
+      if (!ExistingUser) return transaction.rollback();
 
-      await Transaction.delete(UsersTable).where(
-        eq(UsersTable.Id, ExistingUser.Id),
-      );
+      await transaction
+        .delete(usersTable)
+        .where(eq(usersTable.id, ExistingUser.id));
     });
   }
 }

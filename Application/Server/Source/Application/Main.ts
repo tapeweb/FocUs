@@ -1,6 +1,6 @@
-import { Application } from "./Application";
+import { application } from "./application";
 
-Application.listen(Number(process.env.SERVICE_SERVER_PORT), () => {
+application.listen(Number(process.env.SERVICE_SERVER_PORT), () => {
   console.log(
     `Server hosted on ${process.env.SERVICE_SERVER_URL} by Elysia.JS`,
   );

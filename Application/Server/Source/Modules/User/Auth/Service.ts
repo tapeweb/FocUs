@@ -1,85 +1,90 @@
-import { Database, type DatabaseClient } from "@/Config/Database";
-import type { AuthModel } from "./Model";
-import { UsersTable } from "@/Database/Schema/UserRelation/Users";
+import { database, type DatabaseClient } from "@/config/database";
+import type { AuthModel } from "./model";
+import { usersTable } from "@/database/schema/userRelation/users";
 import { and, eq, or } from "drizzle-orm";
-import { status } from "elysia";
-import { SessionTokensTable } from "@/Database/Schema/UserRelation/SessionTokens";
 import { randomUUIDv7 } from "bun";
-import { UsersRoleTable } from "@/Database/Schema/UserRelation/UsersRole";
-import { RolesTable } from "@/Database/Schema/Database Table/Roles";
+import { sessionTokenTable } from "@/database/schema/userRelation/sessionToken";
+import { rolesTable } from "@/database/schema/databaseTable/roles";
+import { usersRoleTable } from "@/database/schema/userRelation/usersRole";
+import { status } from "elysia";
 
-export abstract class AuthService {
-  static async SignUp(
-    { Username, Email, Password }: AuthModel["SignUpBody"],
-    Client: DatabaseClient = Database,
+export abstract class Auth {
+  static async signUp(
+    { username, email, password }: AuthModel["signUpBody"],
+    client: DatabaseClient = database,
   ) {
-    return await Client.transaction(async (Transaction) => {
-      const [ExistingUser] = await Transaction.select()
-        .from(UsersTable)
+    return await client.transaction(async (transaction) => {
+      const [existingUser] = await transaction
+        .select()
+        .from(usersTable)
         .where(
-          or(eq(UsersTable.Username, Username), eq(UsersTable.Email, Email)),
+          or(eq(usersTable.username, username), eq(usersTable.email, email)),
         );
 
-      if (ExistingUser) return Transaction.rollback();
+      if (existingUser) return transaction.rollback();
 
-      const HashedPassword = await Bun.password.hash(Password);
+      const hashedPassword = await Bun.password.hash(password);
 
-      const [CreatedUser] = await Transaction.insert(UsersTable)
-        .values({ Username, Email, HashedPassword })
-        .returning({ Id: UsersTable.Id });
+      const [createdUser] = await transaction
+        .insert(usersTable)
+        .values({ username, email, hashedPassword })
+        .returning({ id: usersTable.id });
 
-      if (!CreatedUser) return Transaction.rollback();
+      if (!createdUser) return transaction.rollback();
 
-      const Token = randomUUIDv7();
-      await Transaction.insert(SessionTokensTable).values({
-        UserId: CreatedUser.Id,
-        Token,
+      const token = randomUUIDv7();
+      await transaction.insert(sessionTokenTable).values({
+        userId: createdUser.id,
+        token,
       });
 
-      const [ResultUserRole] = await Transaction.select({ id: RolesTable.Id })
-        .from(RolesTable)
-        .where(eq(RolesTable.RoleName, "user"));
+      const [resultUserRole] = await transaction
+        .select({ id: rolesTable.id })
+        .from(rolesTable)
+        .where(eq(rolesTable.roleName, "user"));
 
-      if (!ResultUserRole) return Transaction.rollback();
+      if (!resultUserRole) return transaction.rollback();
 
-      await Transaction.insert(UsersRoleTable).values({
-        UserId: CreatedUser.Id,
-        RoleId: ResultUserRole.id,
+      await transaction.insert(usersRoleTable).values({
+        userId: createdUser.id,
+        roleId: resultUserRole.id,
       });
-      return status(200, Token);
+      return status(200, token);
     });
   }
 
-  static async SignIn(
-    { Username, Password }: AuthModel["SignInBody"],
-    Client: DatabaseClient = Database,
+  static async signIn(
+    { username, password }: AuthModel["signInBody"],
+    client: DatabaseClient = database,
   ) {
-    return await Client.transaction(async (Transaction) => {
-      const [ExistingUser] = await Transaction.select({
-        Id: UsersTable.Id,
-        HashedPassword: UsersTable.HashedPassword,
-      })
-        .from(UsersTable)
-        .where(and(eq(UsersTable.Username, Username)));
+    return await client.transaction(async (transaction) => {
+      const [existingUser] = await transaction
+        .select({
+          id: usersTable.id,
+          hashedPassword: usersTable.hashedPassword,
+        })
+        .from(usersTable)
+        .where(and(eq(usersTable.username, username)));
 
-      if (!ExistingUser) return Transaction.rollback();
+      if (!existingUser) return transaction.rollback();
 
-      const MatchHashedUserPassword = await Bun.password.verify(
-        Password,
-        ExistingUser.HashedPassword,
+      const matchHashedUserPassword = await Bun.password.verify(
+        password,
+        existingUser.hashedPassword,
       );
 
-      if (!MatchHashedUserPassword) return Transaction.rollback();
+      if (!matchHashedUserPassword) return transaction.rollback();
 
-      const [ExistingToken] = await Transaction.select({
-        Token: SessionTokensTable.Token,
-      })
-        .from(SessionTokensTable)
-        .where(eq(SessionTokensTable.UserId, ExistingUser.Id));
+      const [existingToken] = await transaction
+        .select({
+          token: sessionTokenTable.token,
+        })
+        .from(sessionTokenTable)
+        .where(eq(sessionTokenTable.userId, existingUser.id));
 
-      if (!ExistingToken) return Transaction.rollback();
+      if (!existingToken) return transaction.rollback();
 
-      return status(200, ExistingToken.Token);
+      return status(200, existingToken.token);
     });
   }
 }
