@@ -44,7 +44,9 @@ CREATE TABLE "users" (
 	"username" varchar(64) NOT NULL,
 	"email" varchar(255) NOT NULL,
 	"hashedPassword" varchar(255) NOT NULL,
-	"CreatedAt" timestamp DEFAULT now(),
+	"firstName" varchar(128),
+	"lastName" varchar(128),
+	"createdAt" timestamp DEFAULT now(),
 	CONSTRAINT "users_username_unique" UNIQUE("username"),
 	CONSTRAINT "users_email_unique" UNIQUE("email")
 );

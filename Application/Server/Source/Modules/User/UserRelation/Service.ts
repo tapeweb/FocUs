@@ -16,6 +16,7 @@ export abstract class UserRelationService {
 
     const [existingUser] = await client
       .select({
+        id: usersTable.id,
         username: usersTable.username,
         email: usersTable.email,
       })

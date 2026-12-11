@@ -1,9 +1,9 @@
 import { t, type UnwrapSchema } from "elysia";
 
 export const userResponseBody = t.Object({
+  id: t.Number(),
   username: t.String(),
   email: t.String(),
-  createdAt: t.String(),
 });
 
 export const updateQuery = t.Object({

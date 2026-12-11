@@ -1,5 +1,5 @@
 {
-  "id": "4203115a-f930-42a2-8847-70369452197a",
+  "id": "67d3656c-1cdf-4153-bbe0-4142ebf4fa51",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "version": "7",
   "dialect": "postgresql",
@@ -378,8 +378,20 @@
           "primaryKey": false,
           "notNull": true
         },
-        "CreatedAt": {
-          "name": "CreatedAt",
+        "firstName": {
+          "name": "firstName",
+          "type": "varchar(128)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "lastName": {
+          "name": "lastName",
+          "type": "varchar(128)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "createdAt": {
+          "name": "createdAt",
           "type": "timestamp",
           "primaryKey": false,
           "notNull": false,

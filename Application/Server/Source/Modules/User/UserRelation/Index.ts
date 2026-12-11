@@ -3,7 +3,7 @@ import { updateBody, updateQuery, UserRelationModel } from "./model";
 import { extractToken } from "@/utils/extractToken";
 import { UserRelationService } from "./service";
 
-export const UserRelation = new Elysia({ prefix: "/userRelation" })
+export const userRelation = new Elysia({ prefix: "/userRelation" })
   .get(
     "/select",
     async ({ headers, status }) => {
